@@ -1,0 +1,838 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ulang Tahun Siswa - SMP Negeri 6 Kalukku</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;900&family=Playfair+Display:wght@700&display=swap');
+
+  :root {
+    --primary: #1a1a2e;
+    --secondary: #16213e;
+    --accent: #e94560;
+    --gold: #f5a623;
+    --teal: #0f3460;
+    --light: #f0f4ff;
+    --card-bg: rgba(255,255,255,0.05);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Poppins', sans-serif;
+    background: var(--primary);
+    color: white;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* Animated background */
+  body::before {
+    content: '';
+    position: fixed;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(ellipse at 20% 50%, rgba(233,69,96,0.15) 0%, transparent 50%),
+                radial-gradient(ellipse at 80% 20%, rgba(15,52,96,0.3) 0%, transparent 50%),
+                radial-gradient(ellipse at 50% 80%, rgba(245,166,35,0.1) 0%, transparent 50%);
+    animation: bgShift 12s ease-in-out infinite alternate;
+    z-index: 0;
+    pointer-events: none;
+  }
+
+  @keyframes bgShift {
+    0% { transform: translate(0,0) rotate(0deg); }
+    100% { transform: translate(3%,3%) rotate(3deg); }
+  }
+
+  .container {
+    position: relative;
+    z-index: 1;
+    max-width: 700px;
+    margin: 0 auto;
+    padding: 20px 16px 40px;
+  }
+
+  /* Header */
+  header {
+    text-align: center;
+    padding: 30px 0 20px;
+    animation: fadeDown 0.7s ease both;
+  }
+
+  @keyframes fadeDown {
+    from { opacity:0; transform: translateY(-30px); }
+    to   { opacity:1; transform: translateY(0); }
+  }
+
+  .school-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(233,69,96,0.15);
+    border: 1px solid rgba(233,69,96,0.4);
+    border-radius: 50px;
+    padding: 6px 18px;
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 14px;
+  }
+
+  h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.6rem, 6vw, 2.4rem);
+    line-height: 1.2;
+    background: linear-gradient(135deg, #fff 30%, var(--gold));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 6px;
+  }
+
+  .subtitle {
+    font-size: 13px;
+    color: rgba(255,255,255,0.5);
+    letter-spacing: 0.5px;
+  }
+
+  /* Date display */
+  .date-card {
+    background: linear-gradient(135deg, var(--accent), #c0392b);
+    border-radius: 20px;
+    padding: 20px 24px;
+    margin: 24px 0;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    box-shadow: 0 8px 32px rgba(233,69,96,0.35);
+    animation: fadeUp 0.7s 0.2s ease both;
+  }
+
+  @keyframes fadeUp {
+    from { opacity:0; transform: translateY(20px); }
+    to   { opacity:1; transform: translateY(0); }
+  }
+
+  .date-icon { font-size: 2.5rem; }
+
+  .date-info { flex: 1; }
+  .date-label { font-size: 11px; letter-spacing: 2px; text-transform: uppercase; opacity: 0.8; }
+  .date-value { font-size: 1.4rem; font-weight: 700; margin-top: 2px; }
+
+  .date-count {
+    background: rgba(0,0,0,0.25);
+    border-radius: 12px;
+    padding: 8px 14px;
+    text-align: center;
+  }
+  .count-num { font-size: 2rem; font-weight: 900; line-height: 1; }
+  .count-label { font-size: 10px; opacity: 0.8; text-transform: uppercase; letter-spacing: 1px; }
+
+  /* Navigation buttons */
+  .nav-btns {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+    animation: fadeUp 0.7s 0.3s ease both;
+  }
+
+  .nav-btn {
+    flex: 1;
+    padding: 12px;
+    border-radius: 14px;
+    border: 1px solid rgba(255,255,255,0.12);
+    background: var(--card-bg);
+    color: white;
+    font-family: 'Poppins', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.25s;
+    backdrop-filter: blur(10px);
+  }
+
+  .nav-btn:hover, .nav-btn.active {
+    background: var(--accent);
+    border-color: var(--accent);
+    box-shadow: 0 4px 16px rgba(233,69,96,0.4);
+  }
+
+  /* Search */
+  .search-wrap {
+    position: relative;
+    margin-bottom: 20px;
+    animation: fadeUp 0.7s 0.35s ease both;
+  }
+
+  .search-icon {
+    position: absolute;
+    left: 16px;
+    top: 50%;
+    transform: translateY(-50%);
+    opacity: 0.5;
+    font-size: 1.1rem;
+  }
+
+  input[type="text"], input[type="date"] {
+    width: 100%;
+    padding: 14px 16px 14px 44px;
+    border-radius: 14px;
+    border: 1px solid rgba(255,255,255,0.12);
+    background: rgba(255,255,255,0.07);
+    color: white;
+    font-family: 'Poppins', sans-serif;
+    font-size: 14px;
+    outline: none;
+    transition: border-color 0.2s, background 0.2s;
+    backdrop-filter: blur(10px);
+  }
+
+  input::placeholder { color: rgba(255,255,255,0.35); }
+  input:focus { border-color: var(--accent); background: rgba(255,255,255,0.1); }
+
+  /* Date picker */
+  .date-picker-wrap {
+    display: none;
+    margin-bottom: 20px;
+    animation: fadeUp 0.4s ease both;
+  }
+
+  .date-picker-wrap.show { display: block; }
+
+  .date-picker-wrap input[type="date"] {
+    padding-left: 16px;
+    color-scheme: dark;
+  }
+
+  /* Section title */
+  .section-title {
+    font-size: 12px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.4);
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .section-title::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: rgba(255,255,255,0.1);
+  }
+
+  /* Student cards */
+  .students-list { display: flex; flex-direction: column; gap: 10px; }
+
+  .student-card {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 16px;
+    padding: 14px 16px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    backdrop-filter: blur(10px);
+    transition: all 0.25s;
+    animation: cardIn 0.4s ease both;
+    cursor: default;
+  }
+
+  @keyframes cardIn {
+    from { opacity:0; transform: translateX(-16px); }
+    to   { opacity:1; transform: translateX(0); }
+  }
+
+  .student-card:hover {
+    background: rgba(255,255,255,0.09);
+    border-color: rgba(233,69,96,0.35);
+    transform: translateX(4px);
+  }
+
+  .student-card.today-card {
+    background: linear-gradient(135deg, rgba(233,69,96,0.2), rgba(245,166,35,0.1));
+    border-color: rgba(233,69,96,0.5);
+  }
+
+  .avatar {
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    font-weight: 700;
+    flex-shrink: 0;
+    position: relative;
+  }
+
+  .avatar-ring {
+    position: absolute;
+    inset: -3px;
+    border-radius: 50%;
+    border: 2px solid transparent;
+    background: linear-gradient(135deg, var(--accent), var(--gold)) border-box;
+    -webkit-mask: linear-gradient(#fff 0 0) padding-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: destination-out;
+    mask-composite: exclude;
+  }
+
+  .student-info { flex: 1; min-width: 0; }
+
+  .student-name {
+    font-size: 14px;
+    font-weight: 600;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .student-date {
+    font-size: 12px;
+    color: rgba(255,255,255,0.5);
+    margin-top: 2px;
+  }
+
+  .student-no {
+    font-size: 11px;
+    color: rgba(255,255,255,0.3);
+    font-weight: 600;
+  }
+
+  .badge-today {
+    background: var(--accent);
+    color: white;
+    border-radius: 20px;
+    padding: 3px 10px;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    white-space: nowrap;
+    animation: pulse 1.5s ease-in-out infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(233,69,96,0.5); }
+    50% { box-shadow: 0 0 0 8px rgba(233,69,96,0); }
+  }
+
+  /* Empty state */
+  .empty {
+    text-align: center;
+    padding: 50px 20px;
+    color: rgba(255,255,255,0.35);
+  }
+  .empty-icon { font-size: 3rem; margin-bottom: 12px; }
+  .empty-text { font-size: 14px; }
+
+  /* Floating confetti for today */
+  .confetti-wrap {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+  }
+
+  .confetti-piece {
+    position: absolute;
+    width: 8px;
+    height: 8px;
+    opacity: 0;
+    animation: confettiFall linear infinite;
+  }
+
+  @keyframes confettiFall {
+    0%   { transform: translateY(-20px) rotate(0deg); opacity: 1; }
+    100% { transform: translateY(110vh) rotate(720deg); opacity: 0; }
+  }
+
+  /* Footer */
+  footer {
+    text-align: center;
+    margin-top: 40px;
+    font-size: 11px;
+    color: rgba(255,255,255,0.2);
+    letter-spacing: 1px;
+  }
+
+  /* Scrollbar */
+  ::-webkit-scrollbar { width: 4px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: rgba(233,69,96,0.4); border-radius: 4px; }
+
+  /* Color variants for avatars */
+  .av-red    { background: rgba(233,69,96,0.25); color: #e94560; }
+  .av-blue   { background: rgba(52,152,219,0.25); color: #3498db; }
+  .av-green  { background: rgba(39,174,96,0.25); color: #27ae60; }
+  .av-orange { background: rgba(245,166,35,0.25); color: #f5a623; }
+  .av-purple { background: rgba(155,89,182,0.25); color: #9b59b6; }
+  .av-teal   { background: rgba(26,188,156,0.25); color: #1abc9c; }
+</style>
+</head>
+<body>
+
+<div class="confetti-wrap" id="confetti"></div>
+
+<div class="container">
+  <header>
+    <div class="school-badge">🎓 SMP Negeri 6 Kalukku</div>
+    <h1>Ulang Tahun Siswa</h1>
+    <p class="subtitle">248 Siswa Terdaftar</p>
+  </header>
+
+  <div class="date-card" id="dateCard">
+    <div class="date-icon">🎂</div>
+    <div class="date-info">
+      <div class="date-label">Hari ini</div>
+      <div class="date-value" id="todayDisplay">—</div>
+    </div>
+    <div class="date-count">
+      <div class="count-num" id="todayCount">0</div>
+      <div class="count-label">Siswa</div>
+    </div>
+  </div>
+
+  <div class="nav-btns">
+    <button class="nav-btn active" onclick="showMode('today')" id="btnToday">🎉 Hari Ini</button>
+    <button class="nav-btn" onclick="showMode('date')" id="btnDate">📅 Cari Tanggal</button>
+    <button class="nav-btn" onclick="showMode('search')" id="btnSearch">🔍 Cari Nama</button>
+  </div>
+
+  <div class="date-picker-wrap" id="datePicker">
+    <input type="date" id="customDate" onchange="filterByDate()" />
+  </div>
+
+  <div class="search-wrap" id="searchWrap" style="display:none">
+    <span class="search-icon">🔍</span>
+    <input type="text" id="searchInput" placeholder="Ketik nama siswa..." oninput="filterByName()" />
+  </div>
+
+  <div class="section-title" id="sectionTitle">Siswa Berulang Tahun</div>
+
+  <div class="students-list" id="studentsList"></div>
+
+  <footer>© 2025 SMP Negeri 6 Kalukku · Daftar Siswa</footer>
+</div>
+
+<script>
+const STUDENTS = [
+  {no:1,name:"ADE ASTUTI",dob:"2013-03-29"},
+  {no:2,name:"ADELIA ALFIANI MASAGENA",dob:"2012-06-25"},
+  {no:3,name:"ADIT BAHTIAR",dob:"2012-07-17"},
+  {no:4,name:"ADRIANI",dob:"2013-04-17"},
+  {no:5,name:"Afriadi",dob:"2012-06-27"},
+  {no:6,name:"Afrilia",dob:"2012-04-26"},
+  {no:7,name:"AGUM PRIYANSAH",dob:"2011-03-30"},
+  {no:8,name:"AHMAD DINATA",dob:"2011-02-23"},
+  {no:9,name:"AHMAD NAUFAL",dob:"2012-11-22"},
+  {no:10,name:"AKBAR",dob:"2010-10-08"},
+  {no:11,name:"AL-MALIKUL MULKI",dob:"2012-05-19"},
+  {no:12,name:"AL-ZAHRA",dob:"2013-03-13"},
+  {no:13,name:"AL AKSA AL ISLAMI",dob:"2012-10-14"},
+  {no:14,name:"AL FIRA MIRANDA",dob:"2013-01-15"},
+  {no:15,name:"AL WILMAN",dob:"2012-09-18"},
+  {no:16,name:"ALDA",dob:"2011-02-09"},
+  {no:17,name:"ALDI",dob:"2010-12-07"},
+  {no:18,name:"ALIF MUBARAK",dob:"2013-07-13"},
+  {no:19,name:"ALPIAN",dob:"2010-04-27"},
+  {no:20,name:"ALVIRA LESTARY",dob:"2011-06-12"},
+  {no:21,name:"ALWIA",dob:"2011-10-15"},
+  {no:22,name:"ALYA RAMLI",dob:"2012-04-29"},
+  {no:23,name:"ANANDA",dob:"2012-06-27"},
+  {no:24,name:"Andi Ayatul Zaqila",dob:"2012-05-02"},
+  {no:25,name:"ANDIKA AGAM SYAPUTRA",dob:"2011-11-20"},
+  {no:26,name:"Andita",dob:"2011-10-26"},
+  {no:27,name:"ANDREAS NOVAL",dob:"2011-11-26"},
+  {no:28,name:"ANDRI FAUZI",dob:"2013-04-11"},
+  {no:29,name:"ANGELIKA MAGDALENA",dob:"2013-03-28"},
+  {no:30,name:"APPRILIA MEILANI",dob:"2013-04-19"},
+  {no:31,name:"APRIADI AGUNG",dob:"2012-04-10"},
+  {no:32,name:"APRILIAN ALFHIE",dob:"2012-04-15"},
+  {no:33,name:"Arini",dob:"2009-10-22"},
+  {no:34,name:"ARPA",dob:"2012-12-11"},
+  {no:35,name:"ARSA",dob:"2012-12-03"},
+  {no:36,name:"ARTIKA SAFIRA",dob:"2012-12-08"},
+  {no:37,name:"ARYADI KURNIA",dob:"2012-02-01"},
+  {no:38,name:"ARZA DIAH MARDYA",dob:"2012-04-10"},
+  {no:39,name:"ASLIA ULFA SAPUTRI",dob:"2011-05-14"},
+  {no:40,name:"ASNAWATI",dob:"2011-05-11"},
+  {no:41,name:"ASRUL",dob:"2012-07-27"},
+  {no:42,name:"Asrul Pradinata",dob:"2012-03-19"},
+  {no:43,name:"AWIKA RAHMADANI",dob:"2013-05-25"},
+  {no:44,name:"Axel Jorgav Pratama",dob:"2011-11-07"},
+  {no:45,name:"BIMA",dob:"2010-10-14"},
+  {no:46,name:"CAHYA LESTARI",dob:"2010-10-30"},
+  {no:47,name:"CELSIANI FRISKI JELITA",dob:"2011-06-17"},
+  {no:48,name:"CITRA EULOGIA PA'LA",dob:"2013-03-02"},
+  {no:49,name:"DANIELA LUCIA SIAHAYA",dob:"2013-01-31"},
+  {no:50,name:"DAREEN",dob:"2012-12-22"},
+  {no:51,name:"DARNIANTI ALVINA P.",dob:"2012-11-10"},
+  {no:52,name:"DEO RIVALDI",dob:"2012-12-16"},
+  {no:53,name:"Desi",dob:"2010-10-12"},
+  {no:54,name:"DIAS MART EDWARD BARRA",dob:"2012-03-19"},
+  {no:55,name:"DINOPRI",dob:"2012-11-02"},
+  {no:56,name:"DIRGA RISKI A",dob:"2009-12-20"},
+  {no:57,name:"Dzul Kifli",dob:"2011-06-11"},
+  {no:58,name:"EGAL RIYANTO",dob:"2010-10-03"},
+  {no:59,name:"ELISABETH ELIN MAALUAS",dob:"2011-01-06"},
+  {no:60,name:"ELMI ATIKA",dob:"2012-02-22"},
+  {no:61,name:"Elsa Toding Layuk",dob:"2011-04-12"},
+  {no:62,name:"ELZA KAFILA",dob:"2013-05-19"},
+  {no:63,name:"EPPRI OKTAEIFOL",dob:"2012-10-04"},
+  {no:64,name:"ERDIANTO",dob:"2011-05-10"},
+  {no:65,name:"Erkian",dob:"2011-07-28"},
+  {no:66,name:"FADEL APRIANTO",dob:"2012-04-08"},
+  {no:67,name:"FAIRAN ARIEL",dob:"2011-01-14"},
+  {no:68,name:"FAJRIANI",dob:"2013-01-24"},
+  {no:69,name:"Fausyia Adriana",dob:"2011-09-26"},
+  {no:70,name:"FEBRINA SARA",dob:"2011-02-05"},
+  {no:71,name:"FIKA",dob:"2013-03-03"},
+  {no:72,name:"GARVIN FERNANDO PENGEU",dob:"2011-07-02"},
+  {no:73,name:"GEOVANI PAINGI",dob:"2011-01-07"},
+  {no:74,name:"GHEA NOVHYANI SUHARTONO",dob:"2012-11-29"},
+  {no:75,name:"GHEAN BILGIS",dob:"2011-08-20"},
+  {no:76,name:"GIAN APRI TAMA",dob:"2012-04-25"},
+  {no:77,name:"GILBERD MEIBREN. S",dob:"2011-05-12"},
+  {no:78,name:"GITA AMELIA",dob:"2011-10-21"},
+  {no:79,name:"GIVEN NAFTALI",dob:"2011-10-28"},
+  {no:80,name:"GRACIA REGINA",dob:"2013-03-22"},
+  {no:81,name:"HAJAR ASWAD",dob:"2011-10-10"},
+  {no:82,name:"HALIL QIBRAN",dob:"2010-11-10"},
+  {no:83,name:"HARISA",dob:"2013-04-13"},
+  {no:84,name:"HARISMAN",dob:"2012-03-30"},
+  {no:85,name:"HARMI KURNIA",dob:"2013-06-16"},
+  {no:86,name:"HASMIRA",dob:"2011-02-22"},
+  {no:87,name:"HENDRA",dob:"2012-07-19"},
+  {no:88,name:"HENDRIANTO M. SAMARA",dob:"2011-06-02"},
+  {no:89,name:"HUSNAWATI",dob:"2011-05-23"},
+  {no:90,name:"HUT PRAYOLGA VAISEP",dob:"2010-09-05"},
+  {no:91,name:"IBNU ARABI",dob:"2011-03-19"},
+  {no:92,name:"INTAN PELANGI",dob:"2011-05-15"},
+  {no:93,name:"IRDAYANTI TRIASTUTI",dob:"2012-09-27"},
+  {no:94,name:"IRNENDI",dob:"2011-01-04"},
+  {no:95,name:"JANYANTI",dob:"2010-01-10"},
+  {no:96,name:"JASMAN",dob:"2011-08-26"},
+  {no:97,name:"JEIFI NURANI",dob:"2010-08-28"},
+  {no:98,name:"Jelita",dob:"2011-03-12"},
+  {no:99,name:"JEPRIANTO",dob:"2010-01-11"},
+  {no:100,name:"JESICHA ARLIN",dob:"2012-09-28"},
+  {no:101,name:"JESLIN ELO LUKU",dob:"2012-12-16"},
+  {no:102,name:"JONATHAN MESA TODING",dob:"2012-07-18"},
+  {no:103,name:"JOPAN WISANTO",dob:"2012-07-23"},
+  {no:104,name:"JUAN AVRAM LIMBONGAN",dob:"2011-04-05"},
+  {no:105,name:"JUIKI NOVARDI",dob:"2012-06-30"},
+  {no:106,name:"Julia",dob:"2012-07-03"},
+  {no:107,name:"KARMILA PUTRI PURNAMA P",dob:"2010-12-14"},
+  {no:108,name:"KRISTIAN SALOMBEK",dob:"2011-01-19"},
+  {no:109,name:"KRISTIANI NAOMI",dob:"2013-05-06"},
+  {no:110,name:"KURNIAWAN",dob:"2011-05-02"},
+  {no:111,name:"LIBNI LYONI",dob:"2012-11-07"},
+  {no:112,name:"M FADIL ALQADRI",dob:"2013-06-27"},
+  {no:113,name:"M. Safri",dob:"2013-01-14"},
+  {no:114,name:"MAIKI RANDI P",dob:"2011-05-25"},
+  {no:115,name:"MARKUS",dob:"2011-03-24"},
+  {no:116,name:"MARLIN",dob:"2012-05-07"},
+  {no:117,name:"MARPIN PAONGANAN",dob:"2013-03-21"},
+  {no:118,name:"MAULIDIA",dob:"2013-03-20"},
+  {no:119,name:"MEI YULYANTI",dob:"2013-05-10"},
+  {no:120,name:"MIKHAEL SAPUTRA",dob:"2012-09-08"},
+  {no:121,name:"MILDA",dob:"2012-05-26"},
+  {no:122,name:"Moh Rizki Azzaki",dob:"2011-02-26"},
+  {no:123,name:"MUH AL FIQRI",dob:"2013-06-05"},
+  {no:124,name:"MUH ALIFRA",dob:"2013-01-04"},
+  {no:125,name:"MUH DARMAN",dob:"2012-05-04"},
+  {no:126,name:"MUH FADLI",dob:"2012-06-03"},
+  {no:127,name:"MUH IKRAM",dob:"2010-06-20"},
+  {no:128,name:"MUH ILYAS MAULANA",dob:"2012-02-01"},
+  {no:129,name:"Muh Irsyad",dob:"2011-07-17"},
+  {no:130,name:"Muh Ridwan",dob:"2012-11-23"},
+  {no:131,name:"MUH RIFKI",dob:"2012-03-01"},
+  {no:132,name:"MUH RISKI ADITIA",dob:"2011-12-05"},
+  {no:133,name:"MUH RISWAL",dob:"2011-06-28"},
+  {no:134,name:"MUH. AHYAN RAIHAN",dob:"2012-01-14"},
+  {no:135,name:"Muh. Akbar Amin",dob:"2013-04-24"},
+  {no:136,name:"MUH. FADIL AMAR",dob:"2011-12-04"},
+  {no:137,name:"Muh. Fahril",dob:"2008-07-27"},
+  {no:138,name:"MUH. FARHAM",dob:"2010-09-18"},
+  {no:139,name:"Muh. Fauzan Azima",dob:"2011-04-26"},
+  {no:140,name:"MUH. NURSAMSUL",dob:"2011-11-24"},
+  {no:141,name:"MUH. RASYA",dob:"2010-10-05"},
+  {no:142,name:"MUH. RIFKY REVANDI",dob:"2009-05-09"},
+  {no:143,name:"MUH. YAHYA SUPRIANTO",dob:"2011-10-13"},
+  {no:144,name:"MUHAMMAD AIDIN",dob:"2011-09-08"},
+  {no:145,name:"MUHAMMAD AMIN",dob:"2011-10-22"},
+  {no:146,name:"MUHAMMAD BHINTARA",dob:"2012-05-21"},
+  {no:147,name:"MUHAMMAD MUFLHI",dob:"2012-09-24"},
+  {no:148,name:"MUHAMMAD QADRI",dob:"2013-06-20"},
+  {no:149,name:"MUHAMMAD RAEHAN",dob:"2013-01-17"},
+  {no:150,name:"MUHAMMAD SIDDIQ",dob:"2011-06-28"},
+  {no:151,name:"MUHAMMAD TAUFIQ",dob:"2011-08-18"},
+  {no:152,name:"Mustaqim",dob:"2011-12-21"},
+  {no:153,name:"MUTMA INNA NAIRA",dob:"2013-04-14"},
+  {no:154,name:"NADIA",dob:"2010-06-04"},
+  {no:155,name:"NADIYA AZZAHRA",dob:"2013-03-05"},
+  {no:156,name:"NANDA SAFITRI S",dob:"2010-06-04"},
+  {no:157,name:"NASRA JELITA",dob:"2013-01-07"},
+  {no:158,name:"Nilan Cahya",dob:"2011-06-14"},
+  {no:159,name:"NINGTIAS BERLIANDA",dob:"2013-02-15"},
+  {no:160,name:"NITA HARDIANI",dob:"2013-04-19"},
+  {no:161,name:"NOVEN",dob:"2009-11-27"},
+  {no:162,name:"NOVRAN RADITYA",dob:"2011-11-29"},
+  {no:163,name:"NOVRIANTO PAONGANAN",dob:"2012-11-29"},
+  {no:164,name:"NUR ADIBA RAMADANI",dob:"2013-07-11"},
+  {no:165,name:"NUR ALHAYA",dob:"2011-05-02"},
+  {no:166,name:"NUR AQILA",dob:"2011-06-24"},
+  {no:167,name:"NUR ARDIANSYAH",dob:"2010-11-26"},
+  {no:168,name:"NUR ASIFA AMBRI",dob:"2013-04-09"},
+  {no:169,name:"NUR FADILA",dob:"2012-10-13"},
+  {no:170,name:"NUR FAIZAH",dob:"2011-06-03"},
+  {no:171,name:"NUR LATIFA",dob:"2011-06-19"},
+  {no:172,name:"NUR SALSABILA",dob:"2011-05-26"},
+  {no:173,name:"Nur Sinta",dob:"2009-02-05"},
+  {no:174,name:"Nurhidaya",dob:"2011-04-28"},
+  {no:175,name:"NURMADINA",dob:"2013-01-29"},
+  {no:176,name:"NURSYAFANI. R",dob:"2011-03-14"},
+  {no:177,name:"NURSYAFINA. R",dob:"2011-03-14"},
+  {no:178,name:"NURUL HIDAYAH",dob:"2012-07-03"},
+  {no:179,name:"NURUL MISBA",dob:"2011-03-30"},
+  {no:180,name:"NURWULAN CAHYA",dob:"2010-08-08"},
+  {no:181,name:"OLIVIA TESSALONIKA PAUNDANAN",dob:"2011-11-21"},
+  {no:182,name:"Olyvia Fredrich",dob:"2013-06-03"},
+  {no:183,name:"PUTRI",dob:"2013-07-12"},
+  {no:184,name:"PUTRI AULIA",dob:"2012-07-24"},
+  {no:185,name:"PUTRI SYAHRINI",dob:"2010-08-07"},
+  {no:186,name:"RAFAEL",dob:"2011-12-24"},
+  {no:187,name:"RAHMADI",dob:"2012-11-21"},
+  {no:188,name:"RAHMAT",dob:"2012-12-01"},
+  {no:189,name:"RAIN AL FATH",dob:"2012-05-24"},
+  {no:190,name:"RANDY PONGKAPADANG",dob:"2012-12-29"},
+  {no:191,name:"REFAL",dob:"2011-02-20"},
+  {no:192,name:"REFAN GIRALDI",dob:"2012-06-10"},
+  {no:193,name:"REFAN SAPUTRA",dob:"2011-05-20"},
+  {no:194,name:"REGINA",dob:"2011-06-30"},
+  {no:195,name:"Reski",dob:"2010-02-12"},
+  {no:196,name:"RESKI",dob:"2010-08-16"},
+  {no:197,name:"RIANSYAH",dob:"2011-05-10"},
+  {no:198,name:"RIKI SAMBO MINANGA",dob:"2010-11-15"},
+  {no:199,name:"RINA SAPUTRI",dob:"2012-06-03"},
+  {no:200,name:"Riska Wati",dob:"2009-10-09"},
+  {no:201,name:"Risma",dob:"2011-06-14"},
+  {no:202,name:"RISMAYANA",dob:"2012-05-17"},
+  {no:203,name:"RISTAN AL FRIANTO",dob:"2010-11-10"},
+  {no:204,name:"RISWAL",dob:"2012-06-30"},
+  {no:205,name:"Riswan Rafi",dob:"2012-04-27"},
+  {no:206,name:"Rusman",dob:"2010-07-01"},
+  {no:207,name:"SAFINA",dob:"2011-03-12"},
+  {no:208,name:"SAKINAH HILMY",dob:"2012-05-12"},
+  {no:209,name:"Salma Sakti",dob:"2012-11-13"},
+  {no:210,name:"Salsa",dob:"2012-06-03"},
+  {no:211,name:"SALSIMA",dob:"2012-01-03"},
+  {no:212,name:"SANDI KURNIAWAN",dob:"2011-01-02"},
+  {no:213,name:"SAPIRA",dob:"2012-11-09"},
+  {no:214,name:"SAPRI",dob:"2013-01-01"},
+  {no:215,name:"SASKIA",dob:"2010-11-10"},
+  {no:216,name:"SATRIANI",dob:"2011-05-24"},
+  {no:217,name:"SELA MARGARETA",dob:"2011-03-19"},
+  {no:218,name:"SELFI",dob:"2012-06-13"},
+  {no:219,name:"SELPRIDA",dob:"2012-11-11"},
+  {no:220,name:"SEM PAMPABONGA",dob:"2009-10-08"},
+  {no:221,name:"SEMHART",dob:"2011-09-11"},
+  {no:222,name:"Serlina",dob:"2012-03-16"},
+  {no:223,name:"Sinarti",dob:"2011-07-01"},
+  {no:224,name:"SRI MUTIA",dob:"2012-05-22"},
+  {no:225,name:"SRIWINA SARI",dob:"2011-03-10"},
+  {no:226,name:"SUHARTI",dob:"2011-09-19"},
+  {no:227,name:"SYAPIKA",dob:"2010-03-20"},
+  {no:228,name:"Ulfiya Zahra",dob:"2011-11-11"},
+  {no:229,name:"Ulfiyyah Shauma",dob:"2011-08-17"},
+  {no:230,name:"Ulvita",dob:"2011-06-26"},
+  {no:231,name:"VALENTINA",dob:"2012-02-20"},
+  {no:232,name:"Vanesia yk",dob:""},
+  {no:233,name:"VEBI MARIA",dob:"2012-04-19"},
+  {no:234,name:"Vivi Al Maida",dob:"2010-12-02"},
+  {no:235,name:"WAHYU",dob:"2011-05-25"},
+  {no:236,name:"WARIS APRILIO",dob:"2011-01-27"},
+  {no:237,name:"YAHYA BRILYAN SAPUTRA",dob:"2012-04-14"},
+  {no:238,name:"YEHESKIEL",dob:"2011-09-06"},
+  {no:239,name:"YESTI",dob:"2011-02-24"},
+  {no:240,name:"Yhuni Azzahra",dob:"2011-12-17"},
+  {no:241,name:"YISKA DWI PUTRI",dob:"2013-05-02"},
+  {no:242,name:"YULAN",dob:"2012-03-14"},
+  {no:243,name:"YULIA LARA",dob:"2012-04-02"},
+  {no:244,name:"YULIANA",dob:"2010-06-30"},
+  {no:245,name:"YUNA",dob:"2012-04-02"},
+  {no:246,name:"YUSRAN",dob:"2012-07-18"},
+  {no:247,name:"ZAHIRA ANGGRAINI",dob:"2010-12-27"},
+  {no:248,name:"ZUKHRAWARDI",dob:"2013-05-07"},
+];
+
+const COLORS = ['av-red','av-blue','av-green','av-orange','av-purple','av-teal'];
+const DAYS_ID = ['Minggu','Senin','Selasa','Rabu','Kamis','Jumat','Sabtu'];
+const MONTHS_ID = ['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
+
+let currentMode = 'today';
+
+function getToday() {
+  const now = new Date();
+  return { month: now.getMonth()+1, day: now.getDate(), full: now };
+}
+
+function formatDateID(dateStr) {
+  if (!dateStr) return '-';
+  const [y,m,d] = dateStr.split('-');
+  return `${parseInt(d)} ${MONTHS_ID[parseInt(m)-1]} ${y}`;
+}
+
+function getInitials(name) {
+  return name.split(' ').slice(0,2).map(w=>w[0]).join('').toUpperCase();
+}
+
+function getColor(idx) {
+  return COLORS[idx % COLORS.length];
+}
+
+function renderCard(s, isToday) {
+  const initials = getInitials(s.name);
+  const color = getColor(s.no);
+  return `
+    <div class="student-card ${isToday ? 'today-card' : ''}" style="animation-delay:${Math.random()*0.3}s">
+      <div class="avatar ${color}">
+        ${initials}
+        <div class="avatar-ring"></div>
+      </div>
+      <div class="student-info">
+        <div class="student-name">${s.name}</div>
+        <div class="student-date">📅 ${formatDateID(s.dob)}</div>
+      </div>
+      <div>
+        <div class="student-no">#${s.no}</div>
+        ${isToday ? '<div class="badge-today">🎂 HBD!</div>' : ''}
+      </div>
+    </div>`;
+}
+
+function renderEmpty(msg) {
+  return `<div class="empty"><div class="empty-icon">🎈</div><div class="empty-text">${msg}</div></div>`;
+}
+
+function showMode(mode) {
+  currentMode = mode;
+  document.getElementById('btnToday').classList.toggle('active', mode==='today');
+  document.getElementById('btnDate').classList.toggle('active', mode==='date');
+  document.getElementById('btnSearch').classList.toggle('active', mode==='search');
+  document.getElementById('datePicker').classList.toggle('show', mode==='date');
+  document.getElementById('searchWrap').style.display = mode==='search' ? 'block' : 'none';
+
+  if (mode==='today') showToday();
+  else if (mode==='date') { filterByDate(); }
+  else if (mode==='search') { filterByName(); }
+}
+
+function showToday() {
+  const {month, day, full} = getToday();
+  const dayName = DAYS_ID[full.getDay()];
+  document.getElementById('todayDisplay').textContent = `${dayName}, ${day} ${MONTHS_ID[month-1]}`;
+
+  const matches = STUDENTS.filter(s => {
+    if(!s.dob) return false;
+    const [,m,d] = s.dob.split('-');
+    return parseInt(m)===month && parseInt(d)===day;
+  });
+
+  document.getElementById('todayCount').textContent = matches.length;
+  document.getElementById('sectionTitle').textContent = matches.length > 0
+    ? `🎉 ${matches.length} Siswa Ulang Tahun Hari Ini`
+    : 'Siswa Berulang Tahun';
+
+  const list = document.getElementById('studentsList');
+  if (matches.length === 0) {
+    list.innerHTML = renderEmpty('Tidak ada siswa yang berulang tahun hari ini 🎈');
+    stopConfetti();
+  } else {
+    list.innerHTML = matches.map(s => renderCard(s, true)).join('');
+    startConfetti();
+  }
+}
+
+function filterByDate() {
+  const val = document.getElementById('customDate').value;
+  if (!val) {
+    document.getElementById('studentsList').innerHTML = renderEmpty('Pilih tanggal untuk mencari siswa');
+    document.getElementById('sectionTitle').textContent = 'Pilih tanggal';
+    return;
+  }
+  const [,m,d] = val.split('-');
+  const month = parseInt(m), day = parseInt(d);
+  const matches = STUDENTS.filter(s => {
+    if(!s.dob) return false;
+    const [,sm,sd] = s.dob.split('-');
+    return parseInt(sm)===month && parseInt(sd)===day;
+  });
+
+  document.getElementById('sectionTitle').textContent = `📅 ${day} ${MONTHS_ID[month-1]} — ${matches.length} siswa`;
+  document.getElementById('todayCount').textContent = matches.length;
+
+  const list = document.getElementById('studentsList');
+  list.innerHTML = matches.length > 0
+    ? matches.map(s => renderCard(s, false)).join('')
+    : renderEmpty(`Tidak ada siswa lahir ${day} ${MONTHS_ID[month-1]}`);
+}
+
+function filterByName() {
+  const q = document.getElementById('searchInput').value.trim().toLowerCase();
+  const matches = q.length < 1
+    ? []
+    : STUDENTS.filter(s => s.name.toLowerCase().includes(q));
+
+  document.getElementById('sectionTitle').textContent = q ? `Hasil pencarian "${q.toUpperCase()}"` : 'Cari nama siswa';
+  document.getElementById('todayCount').textContent = matches.length;
+
+  const list = document.getElementById('studentsList');
+  if (q.length < 1) {
+    list.innerHTML = renderEmpty('Ketik nama siswa untuk mencari');
+    return;
+  }
+  list.innerHTML = matches.length > 0
+    ? matches.map(s => renderCard(s, false)).join('')
+    : renderEmpty(`Nama "${q}" tidak ditemukan`);
+}
+
+// Confetti
+function startConfetti() {
+  const wrap = document.getElementById('confetti');
+  wrap.innerHTML = '';
+  const colors = ['#e94560','#f5a623','#3498db','#27ae60','#9b59b6','#1abc9c','#fff'];
+  for (let i=0; i<25; i++) {
+    const el = document.createElement('div');
+    el.className = 'confetti-piece';
+    const size = 6 + Math.random()*8;
+    el.style.cssText = `
+      left:${Math.random()*100}%;
+      width:${size}px; height:${size}px;
+      background:${colors[Math.floor(Math.random()*colors.length)]};
+      border-radius:${Math.random()>0.5?'50%':'2px'};
+      animation-duration:${4+Math.random()*5}s;
+      animation-delay:${Math.random()*5}s;
+    `;
+    wrap.appendChild(el);
+  }
+}
+
+function stopConfetti() {
+  document.getElementById('confetti').innerHTML = '';
+}
+
+// Init
+showToday();
+</script>
+</body>
+</html>
